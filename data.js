@@ -34,7 +34,7 @@ window.ROADMAP = {
             }
           ],
           "sources": [
-            "<a href=\"https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/\" target=\"_blank\" rel=\"noopener\">Fluent Python, 2-е изд.</a>: главы про типы и протоколы",
+            "<a href=\"https://www.fluentpython.com/\" target=\"_blank\" rel=\"noopener\">Fluent Python, 2-е изд.</a>: главы про типы и протоколы",
             "<a href=\"https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html\" target=\"_blank\" rel=\"noopener\">typing: шпаргалка mypy</a>",
             "<a href=\"https://docs.pytest.org/en/stable/getting-started.html\" target=\"_blank\" rel=\"noopener\">pytest: Get Started</a>",
             "<a href=\"https://docs.pydantic.dev/latest/concepts/models/\" target=\"_blank\" rel=\"noopener\">pydantic: Models</a>",
@@ -72,7 +72,7 @@ window.ROADMAP = {
             }
           ],
           "sources": [
-            "<a href=\"https://www.oreilly.com/library/view/ai-engineering/9781098166298/\" target=\"_blank\" rel=\"noopener\">Chip Huyen, AI Engineering</a>: главы про RAG и агентов",
+            "<a href=\"https://github.com/chiphuyen/aie-book\" target=\"_blank\" rel=\"noopener\">Chip Huyen, AI Engineering</a>: главы про RAG и агентов",
             "<a href=\"https://www.anthropic.com/engineering/building-effective-agents\" target=\"_blank\" rel=\"noopener\">Anthropic: Building effective agents</a>",
             "<a href=\"https://www.anthropic.com/news/contextual-retrieval\" target=\"_blank\" rel=\"noopener\">Anthropic: Contextual Retrieval</a>",
             "<a href=\"https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview\" target=\"_blank\" rel=\"noopener\">Anthropic: Tool use</a>"
@@ -107,7 +107,7 @@ window.ROADMAP = {
             }
           ],
           "sources": [
-            "<a href=\"https://www.oreilly.com/library/view/ai-engineering/9781098166298/\" target=\"_blank\" rel=\"noopener\">Chip Huyen, AI Engineering</a>: главы про evaluation",
+            "<a href=\"https://github.com/chiphuyen/aie-book\" target=\"_blank\" rel=\"noopener\">Chip Huyen, AI Engineering</a>: главы про evaluation",
             "<a href=\"https://hamel.dev/blog/posts/evals/\" target=\"_blank\" rel=\"noopener\">Hamel Husain: Your AI Product Needs Evals</a>",
             "<a href=\"https://academy.claude.com/\" target=\"_blank\" rel=\"noopener\">Anthropic Academy: Introduction to Evals</a>: пройден 23.11"
           ],
@@ -174,7 +174,7 @@ window.ROADMAP = {
           ],
           "sources": [
             "<a href=\"https://neetcode.io/practice\" target=\"_blank\" rel=\"noopener\">NeetCode 150</a>: 40 задач выборочно",
-            "<a href=\"https://www.oreilly.com/library/view/ai-engineering/9781098166298/\" target=\"_blank\" rel=\"noopener\">Chip Huyen, AI Engineering</a>: глава про архитектуру AI-приложения"
+            "<a href=\"https://github.com/chiphuyen/aie-book\" target=\"_blank\" rel=\"noopener\">Chip Huyen, AI Engineering</a>: глава про архитектуру AI-приложения"
           ],
           "check": "2 mock-интервью вслух на английском: задача за 30 мин, дизайн за 45 мин.",
           "now": "не начато.",
@@ -242,7 +242,7 @@ window.ROADMAP = {
             }
           ],
           "sources": [
-            "<a href=\"https://www.oreilly.com/library/view/hands-on-machine-learning/9781098125967/\" target=\"_blank\" rel=\"noopener\">Géron, Hands-On Machine Learning</a>: главы 1–3",
+            "<a href=\"https://github.com/ageron/handson-ml3\" target=\"_blank\" rel=\"noopener\">Géron, Hands-On Machine Learning</a>: главы 1–3",
             "<a href=\"https://scikit-learn.org/stable/user_guide.html\" target=\"_blank\" rel=\"noopener\">scikit-learn: User Guide</a>"
           ],
           "check": "одна модель классификации с честной валидацией и выводом «что метрика значит для бизнеса».",
