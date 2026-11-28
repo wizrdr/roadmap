@@ -37,7 +37,8 @@ const inline = (s) => {
   return t.replace(/\s{2,}/g, ' ').replace(/ ,/g, ',');
 };
 
-const plain = (s) => inline(s).replace(/<[^>]+>/g, '');
+// Raw text: the page escapes it on render.
+const plain = (s) => inline(s).replace(/<[^>]+>/g, '').replace(/&(lt|gt|quot|amp);/g, (_, e) => ({ lt: '<', gt: '>', quot: '"', amp: '&' })[e]);
 
 const mermaid = md.match(/```mermaid\n([\s\S]*?)```/)[1];
 

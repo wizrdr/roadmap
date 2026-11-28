@@ -4,20 +4,20 @@ window.ROADMAP = {
     {
       "when": "Декабрь 2026",
       "step": "Подготовка",
-      "where": "резюме, портфолио fde-rag, кейсы, польский",
+      "where": "E1–E3: fde-rag как продукт, резюме, кейсы, польский",
       "cond": "сейчас"
     },
     {
-      "when": "Январь – весна 2027",
-      "step": "Шаг 1: войти в консалтинговую компанию",
-      "where": "Accenture: tech-strategy и AI-роли на английском",
-      "cond": "польский не нужен"
+      "when": "Январь – апрель 2027",
+      "step": "Смена работы №1: AI-инженер в консалтинге",
+      "where": "Accenture AI&Data: Full Stack Developer – AI Products или GenAI Engineer",
+      "cond": "английский B2+, польский не нужен"
     },
     {
       "when": "Весна 2027",
-      "step": "Прямой вход",
-      "where": "Accenture Strategy",
-      "cond": "кейсы 11+/14, только английский"
+      "step": "Прямой вход параллельно",
+      "where": "Accenture Data & AI Strategy или Technology Strategy",
+      "cond": "кейсы 11+/14"
     },
     {
       "when": "Июнь 2027",
@@ -26,10 +26,10 @@ window.ROADMAP = {
       "cond": "открывает QB и BCG"
     },
     {
-      "when": "Лето 2027 → весна 2028",
-      "step": "Шаг 2: консультант",
-      "where": "QB Senior SE и Consultant, BCG Platinion AI Tech Consultant, переход изнутри Accenture",
-      "cond": "польский business level / C1"
+      "when": "2028",
+      "step": "Смена роли №2: консультант",
+      "where": "изнутри Accenture в Data & AI Strategy; или QB, BCG Platinion",
+      "cond": "~12 мес стажа (не подтверждено), польский C1 для QB и BCG"
     },
     {
       "when": "Дальше",
@@ -44,42 +44,47 @@ window.ROADMAP = {
       "nodes": [
         {
           "id": "E1",
-          "title": "Python для продакшна",
+          "title": "Python-бэкенд",
           "learn": [
+            {
+              "label": "API",
+              "text": "FastAPI, эндпоинты, зависимости, фоновые задачи"
+            },
             {
               "label": "Типы",
               "text": "аннотации, <code>TypedDict</code>, <code>Protocol</code>, проверка через mypy"
             },
             {
               "label": "Валидация",
-              "text": "модели pydantic на входе и выходе"
+              "text": "модели pydantic на входе и выходе API"
             },
             {
               "label": "Тесты",
-              "text": "pytest, фикстуры, параметризация"
+              "text": "pytest, фикстуры, параметризация, тесты API"
             },
             {
               "label": "Проект",
               "text": "структура пакета, зависимости и запуск через uv"
             },
             {
-              "label": "Ошибки",
-              "text": "свои исключения, повторные попытки при сбоях API"
+              "label": "Async",
+              "text": "<code>async</code> / <code>await</code> для параллельных запросов к LLM"
             },
             {
-              "label": "Async",
-              "text": "<code>async</code> / <code>await</code> для параллельных запросов к LLM, на уровне «читаю и пишу»"
+              "label": "Ошибки",
+              "text": "свои исключения, повторные попытки при сбоях API"
             }
           ],
           "sources": [
+            "<a href=\"https://fastapi.tiangolo.com/tutorial/\" target=\"_blank\" rel=\"noopener\">FastAPI: Tutorial</a>",
             "<a href=\"https://www.fluentpython.com/\" target=\"_blank\" rel=\"noopener\">Fluent Python, 2-е изд.</a>: главы про типы и протоколы",
             "<a href=\"https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html\" target=\"_blank\" rel=\"noopener\">typing: шпаргалка mypy</a>",
             "<a href=\"https://docs.pytest.org/en/stable/getting-started.html\" target=\"_blank\" rel=\"noopener\">pytest: Get Started</a>",
             "<a href=\"https://docs.pydantic.dev/latest/concepts/models/\" target=\"_blank\" rel=\"noopener\">pydantic: Models</a>",
             "<a href=\"https://docs.astral.sh/uv/guides/projects/\" target=\"_blank\" rel=\"noopener\">uv: Working on projects</a>"
           ],
-          "check": "в fde-rag типы проходят mypy, ключевые функции покрыты тестами, запуск одной командой <code>uv run</code>.",
-          "now": "fde-rag собран, тестов и типов нет (проверить).",
+          "check": "fde-rag отдаёт ответы через FastAPI, типы проходят mypy, API покрыт тестами, запуск одной командой <code>uv run</code>.",
+          "now": "fde-rag собран как скрипт, API, тестов и типов нет.",
           "status": "part",
           "when": "дек",
           "requires": []
@@ -107,15 +112,24 @@ window.ROADMAP = {
             {
               "label": "Агенты",
               "text": "агентный цикл, где агент ломается и как его ограничить"
+            },
+            {
+              "label": "MCP",
+              "text": "свой MCP-сервер к данным fde-rag"
+            },
+            {
+              "label": "Фреймворки",
+              "text": "что дают LangGraph и подобные и когда без них проще"
             }
           ],
           "sources": [
             "<a href=\"https://github.com/chiphuyen/aie-book\" target=\"_blank\" rel=\"noopener\">Chip Huyen, AI Engineering</a>: главы про RAG и агентов",
             "<a href=\"https://www.anthropic.com/engineering/building-effective-agents\" target=\"_blank\" rel=\"noopener\">Anthropic: Building effective agents</a>",
             "<a href=\"https://www.anthropic.com/news/contextual-retrieval\" target=\"_blank\" rel=\"noopener\">Anthropic: Contextual Retrieval</a>",
-            "<a href=\"https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview\" target=\"_blank\" rel=\"noopener\">Anthropic: Tool use</a>"
+            "<a href=\"https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview\" target=\"_blank\" rel=\"noopener\">Anthropic: Tool use</a>",
+            "<a href=\"https://modelcontextprotocol.io/quickstart/server\" target=\"_blank\" rel=\"noopener\">Model Context Protocol: Quickstart</a>"
           ],
-          "check": "кейс-стади fde-rag на 1 страницу: задача → архитектура → что сравнивал → цифры.",
+          "check": "кейс-стади fde-rag на 1 страницу: задача → архитектура → что сравнивал → цифры. Плюс MCP-сервер, который отвечает из той же базы.",
           "now": "RAG собран 21.11, QA-агент на работе.",
           "status": "part",
           "when": "дек",
@@ -159,69 +173,71 @@ window.ROADMAP = {
         },
         {
           "id": "E4",
-          "title": "SQL и pandas",
+          "title": "SQL и базы",
           "learn": [
             {
               "label": "Основа",
-              "text": "JOIN, GROUP BY, HAVING"
-            },
-            {
-              "label": "Структура запроса",
-              "text": "CTE и подзапросы"
+              "text": "JOIN, GROUP BY, HAVING, CTE"
             },
             {
               "label": "Оконные функции",
               "text": "<code>ROW_NUMBER</code>, <code>LAG</code>, накопительные суммы"
             },
             {
-              "label": "Аналитика",
-              "text": "когорты удержания, воронки"
+              "label": "Postgres",
+              "text": "схема, индексы, <code>EXPLAIN</code>, миграции"
             },
             {
-              "label": "pandas",
-              "text": "groupby, merge, pivot"
+              "label": "Векторы",
+              "text": "pgvector, когда он вместо отдельной векторной базы"
+            },
+            {
+              "label": "NoSQL",
+              "text": "когда документная база лучше реляционной"
             }
           ],
           "sources": [
             "<a href=\"https://sqlbolt.com/\" target=\"_blank\" rel=\"noopener\">SQLBolt</a>: основа, интерактивные задачи",
-            "<a href=\"https://mode.com/sql-tutorial/\" target=\"_blank\" rel=\"noopener\">Mode SQL Tutorial</a>: продвинутая часть, оконные функции",
-            "<a href=\"https://pandas.pydata.org/docs/user_guide/index.html\" target=\"_blank\" rel=\"noopener\">pandas: User Guide</a>"
+            "<a href=\"https://mode.com/sql-tutorial/\" target=\"_blank\" rel=\"noopener\">Mode SQL Tutorial</a>: оконные функции",
+            "<a href=\"https://use-the-index-luke.com/\" target=\"_blank\" rel=\"noopener\">Use The Index, Luke</a>: индексы и планы запросов",
+            "<a href=\"https://github.com/pgvector/pgvector\" target=\"_blank\" rel=\"noopener\">pgvector</a>"
           ],
-          "check": "когорты удержания на открытом датасете подписок, SQL и pandas дают одно и то же число.",
+          "check": "fde-rag хранит чанки в Postgres + pgvector, а не в файле, и ты можешь объяснить план одного запроса.",
           "now": "не знаю, нужен замер.",
           "status": "todo",
           "when": "янв",
-          "requires": []
+          "requires": [
+            "E1"
+          ]
         },
         {
           "id": "E5",
-          "title": "Техинтервью",
+          "title": "Full-stack демо",
           "learn": [
             {
-              "label": "Код",
-              "text": "задачи easy/medium на Python (массивы, хеш-таблицы, два указателя, деревья)"
+              "label": "Фронт к LLM",
+              "text": "стриминг ответа, цитаты источников, состояния загрузки и ошибки"
             },
             {
-              "label": "System design LLM-приложения",
-              "text": "данные → retrieval → модель → evals → стоимость и латентность"
+              "label": "Связка",
+              "text": "Next.js ↔ FastAPI, типы из OpenAPI"
             },
             {
-              "label": "Вслух",
-              "text": "рассуждать на английском, пока пишешь"
+              "label": "Продукт",
+              "text": "кто пользователь, какую задачу решает, что меряем"
             }
           ],
           "sources": [
-            "<a href=\"https://neetcode.io/practice\" target=\"_blank\" rel=\"noopener\">NeetCode 150</a>: 40 задач выборочно",
-            "<a href=\"https://github.com/chiphuyen/aie-book\" target=\"_blank\" rel=\"noopener\">Chip Huyen, AI Engineering</a>: глава про архитектуру AI-приложения"
+            "<a href=\"https://nextjs.org/docs\" target=\"_blank\" rel=\"noopener\">Next.js: Docs</a>",
+            "<a href=\"https://ai-sdk.dev/docs/introduction\" target=\"_blank\" rel=\"noopener\">Vercel AI SDK</a>",
+            "<a href=\"https://fastapi.tiangolo.com/advanced/generate-clients/\" target=\"_blank\" rel=\"noopener\">FastAPI: Generate Clients</a>"
           ],
-          "check": "2 mock-интервью вслух на английском: задача за 30 мин, дизайн за 45 мин.",
-          "now": "не начато.",
+          "check": "у fde-rag есть веб-интерфейс на Next.js, его можно показать по ссылке за 2 минуты.",
+          "now": "фронт твоя сильная сторона, связки с Python-бэкендом нет.",
           "status": "todo",
-          "when": "янв–фев",
+          "when": "янв",
           "requires": [
-            "E3",
-            "E4",
-            "B3"
+            "E4"
           ]
         },
         {
@@ -234,7 +250,7 @@ window.ROADMAP = {
             },
             {
               "label": "Облако",
-              "text": "один провайдер (AWS или Azure, по вакансиям), базовые сервисы"
+              "text": "Azure (его чаще просят Accenture и QuantumBlack), базовые сервисы и Azure OpenAI"
             },
             {
               "label": "CI/CD",
@@ -247,10 +263,10 @@ window.ROADMAP = {
           ],
           "sources": [
             "<a href=\"https://docs.docker.com/get-started/\" target=\"_blank\" rel=\"noopener\">Docker: Get started</a>",
-            "<a href=\"https://aws.amazon.com/training/digital/aws-cloud-practitioner-essentials/\" target=\"_blank\" rel=\"noopener\">AWS Cloud Practitioner Essentials</a>: бесплатно, сертификат не нужен",
+            "<a href=\"https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/\" target=\"_blank\" rel=\"noopener\">Microsoft Learn: Azure Fundamentals</a>",
             "<a href=\"https://docs.github.com/en/actions/writing-workflows/quickstart\" target=\"_blank\" rel=\"noopener\">GitHub Actions: Quickstart</a>"
           ],
-          "check": "fde-rag в контейнере, запускается в облаке, eval прогоняется в CI.",
+          "check": "fde-rag в контейнере, работает в облаке по ссылке, eval прогоняется в CI.",
           "now": "не начато.",
           "status": "todo",
           "when": "фев",
@@ -260,35 +276,38 @@ window.ROADMAP = {
         },
         {
           "id": "E7",
-          "title": "ML-основы",
+          "title": "Техинтервью",
           "learn": [
             {
-              "label": "Постановка",
-              "text": "supervised learning, классификация и регрессия"
+              "label": "Код",
+              "text": "задачи easy/medium на Python (массивы, хеш-таблицы, два указателя, деревья)"
             },
             {
-              "label": "Валидация",
-              "text": "train/val/test, кросс-валидация, утечки данных"
+              "label": "System design LLM-приложения",
+              "text": "данные → retrieval → модель → evals → стоимость и латентность"
             },
             {
-              "label": "Метрики",
-              "text": "precision, recall, AUC и что они значат для бизнеса"
+              "label": "Tech lead",
+              "text": "архитектурное решение и его цена, оценка сроков, как ведёшь команду клиента"
             },
             {
-              "label": "Модели",
-              "text": "линейные, деревья, градиентный бустинг в sklearn"
+              "label": "Вслух",
+              "text": "рассуждать на английском, пока пишешь"
             }
           ],
           "sources": [
-            "<a href=\"https://github.com/ageron/handson-ml3\" target=\"_blank\" rel=\"noopener\">Géron, Hands-On Machine Learning</a>: главы 1–3",
-            "<a href=\"https://scikit-learn.org/stable/user_guide.html\" target=\"_blank\" rel=\"noopener\">scikit-learn: User Guide</a>"
+            "<a href=\"https://neetcode.io/practice\" target=\"_blank\" rel=\"noopener\">NeetCode 150</a>: 40 задач выборочно",
+            "<a href=\"https://github.com/chiphuyen/aie-book\" target=\"_blank\" rel=\"noopener\">Chip Huyen, AI Engineering</a>: глава про архитектуру AI-приложения",
+            "<a href=\"https://bytebytego.com/courses/system-design-interview/a-framework-for-system-design-interviews\" target=\"_blank\" rel=\"noopener\">ByteByteGo: System Design Interview</a>: фреймворк ответа"
           ],
-          "check": "одна модель классификации с честной валидацией и выводом «что метрика значит для бизнеса».",
-          "now": "матбаза есть, практики нет.",
-          "status": "later",
-          "when": "фев–мар, для QuantumBlack",
+          "check": "2 mock-интервью вслух на английском: задача за 30 мин, дизайн за 45 мин.",
+          "now": "не начато.",
+          "status": "todo",
+          "when": "янв–мар",
           "requires": [
-            "E6"
+            "E3",
+            "E5",
+            "B3"
           ]
         }
       ]
@@ -620,17 +639,17 @@ window.ROADMAP = {
     },
     {
       "month": "Январь",
-      "eng": "E4, E5, 10 подач",
+      "eng": "E4, E5, E7, 10 подач",
       "str": "B2, S2, первый live-кейс"
     },
     {
       "month": "Февраль",
-      "eng": "E5, E6, интервью",
+      "eng": "E6, E7, интервью",
       "str": "S4, S5"
     },
     {
       "month": "Март",
-      "eng": "E7 по вакансиям",
+      "eng": "E7, интервью",
       "str": "S6, live 2 в месяц"
     },
     {
