@@ -8,9 +8,9 @@ window.ROADMAP = {
       "cond": "сейчас"
     },
     {
-      "when": "Январь – апрель 2027",
+      "when": "Декабрь 2026 – апрель 2027",
       "step": "Смена работы №1: AI-инженер в консалтинге",
-      "where": "Accenture AI&Data: Full Stack Developer – AI Products или GenAI Engineer",
+      "where": "Accenture AI&Data: Full Stack Developer – AI Products (подача 19–20.12, если пройден чек 18.12) или GenAI Engineer",
       "cond": "английский B2+, польский не нужен"
     },
     {
@@ -405,7 +405,7 @@ window.ROADMAP = {
             "Свои STAR-заготовки"
           ],
           "check": "7 историй по 2–3 мин вслух на английском, два резюме готовы.",
-          "now": "STAR 0 из 7.",
+          "now": "STAR 0 из 7. Английский давно без разговорной практики: первые 3 истории на запись 11.12, проверка 18.12.",
           "status": "todo",
           "when": "дек",
           "requires": []
@@ -634,8 +634,8 @@ window.ROADMAP = {
   "months": [
     {
       "month": "Декабрь",
-      "eng": "E1, E2, E3 → кейс-стади fde-rag",
-      "str": "B1, B3 (два резюме), S1 по кейсу в неделю"
+      "eng": "E1, E2 → чек 18.12 → подача в Accenture; E3",
+      "str": "B1, B3 (два резюме, STAR на английском), S1 по кейсу в неделю"
     },
     {
       "month": "Январь",
