@@ -7,10 +7,41 @@ window.ROADMAP = {
         {
           "id": "E1",
           "title": "Python для продакшна",
-          "learn": "типы и pydantic, pytest, структура пакета и uv, обработка ошибок, async на уровне «читаю и пишу»",
-          "source": "Ramalho «Fluent Python», гл. по типам и протоколам; доки pytest и pydantic",
-          "check": "fde-rag: типы, тесты на ключевые функции, запуск одной командой",
-          "now": "fde-rag собран, тестов и типов нет (проверить)",
+          "learn": [
+            {
+              "label": "Типы",
+              "text": "аннотации, <code>TypedDict</code>, <code>Protocol</code>, проверка через mypy"
+            },
+            {
+              "label": "Валидация",
+              "text": "модели pydantic на входе и выходе"
+            },
+            {
+              "label": "Тесты",
+              "text": "pytest, фикстуры, параметризация"
+            },
+            {
+              "label": "Проект",
+              "text": "структура пакета, зависимости и запуск через uv"
+            },
+            {
+              "label": "Ошибки",
+              "text": "свои исключения, повторные попытки при сбоях API"
+            },
+            {
+              "label": "Async",
+              "text": "<code>async</code> / <code>await</code> для параллельных запросов к LLM, на уровне «читаю и пишу»"
+            }
+          ],
+          "sources": [
+            "<a href=\"https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/\" target=\"_blank\" rel=\"noopener\">Fluent Python, 2-е изд.</a>: главы про типы и протоколы",
+            "<a href=\"https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html\" target=\"_blank\" rel=\"noopener\">typing: шпаргалка mypy</a>",
+            "<a href=\"https://docs.pytest.org/en/stable/getting-started.html\" target=\"_blank\" rel=\"noopener\">pytest: Get Started</a>",
+            "<a href=\"https://docs.pydantic.dev/latest/concepts/models/\" target=\"_blank\" rel=\"noopener\">pydantic: Models</a>",
+            "<a href=\"https://docs.astral.sh/uv/guides/projects/\" target=\"_blank\" rel=\"noopener\">uv: Working on projects</a>"
+          ],
+          "check": "в fde-rag типы проходят mypy, ключевые функции покрыты тестами, запуск одной командой <code>uv run</code>.",
+          "now": "fde-rag собран, тестов и типов нет (проверить).",
           "status": "part",
           "when": "дек",
           "requires": []
@@ -18,10 +49,36 @@ window.ROADMAP = {
         {
           "id": "E2",
           "title": "LLM-приложения",
-          "learn": "эмбеддинги и chunking, гибридный поиск и reranking, tool use, агентный цикл, где агент ломается",
-          "source": "Chip Huyen «AI Engineering» (гл. RAG и агенты); доки Anthropic по tool use",
-          "check": "кейс-стади fde-rag на 1 страницу: задача → архитектура → что сравнивал → цифры",
-          "now": "RAG собран 21.11, QA-агент на работе",
+          "learn": [
+            {
+              "label": "Retrieval",
+              "text": "эмбеддинги, chunking, метаданные"
+            },
+            {
+              "label": "Поиск",
+              "text": "гибридный (BM25 + вектор), reranking"
+            },
+            {
+              "label": "Контекст",
+              "text": "что класть в промпт, contextual retrieval"
+            },
+            {
+              "label": "Инструменты",
+              "text": "tool use, структурированный вывод"
+            },
+            {
+              "label": "Агенты",
+              "text": "агентный цикл, где агент ломается и как его ограничить"
+            }
+          ],
+          "sources": [
+            "<a href=\"https://www.oreilly.com/library/view/ai-engineering/9781098166298/\" target=\"_blank\" rel=\"noopener\">Chip Huyen, AI Engineering</a>: главы про RAG и агентов",
+            "<a href=\"https://www.anthropic.com/engineering/building-effective-agents\" target=\"_blank\" rel=\"noopener\">Anthropic: Building effective agents</a>",
+            "<a href=\"https://www.anthropic.com/news/contextual-retrieval\" target=\"_blank\" rel=\"noopener\">Anthropic: Contextual Retrieval</a>",
+            "<a href=\"https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview\" target=\"_blank\" rel=\"noopener\">Anthropic: Tool use</a>"
+          ],
+          "check": "кейс-стади fde-rag на 1 страницу: задача → архитектура → что сравнивал → цифры.",
+          "now": "RAG собран 21.11, QA-агент на работе.",
           "status": "part",
           "when": "дек",
           "requires": [
@@ -31,10 +88,31 @@ window.ROADMAP = {
         {
           "id": "E3",
           "title": "Evals",
-          "learn": "golden set, error analysis, LLM-as-judge и его смещения, evals в CI",
-          "source": "Huyen, гл. по evaluation; курс Anthropic по evals (пройден 23.11); блог Hamel Husain про evals",
-          "check": "в кейс-стади есть таблица ошибок по типам и одно решение, которое из неё выросло",
-          "now": "eval 31 вопрос, hybrid хуже vector",
+          "learn": [
+            {
+              "label": "Набор",
+              "text": "golden set, разметка, покрытие типов вопросов"
+            },
+            {
+              "label": "Разбор ошибок",
+              "text": "error analysis по типам"
+            },
+            {
+              "label": "Автооценка",
+              "text": "LLM-as-judge, его смещения, когда нужен человек"
+            },
+            {
+              "label": "Процесс",
+              "text": "evals в CI, регрессии при смене модели или промпта"
+            }
+          ],
+          "sources": [
+            "<a href=\"https://www.oreilly.com/library/view/ai-engineering/9781098166298/\" target=\"_blank\" rel=\"noopener\">Chip Huyen, AI Engineering</a>: главы про evaluation",
+            "<a href=\"https://hamel.dev/blog/posts/evals/\" target=\"_blank\" rel=\"noopener\">Hamel Husain: Your AI Product Needs Evals</a>",
+            "<a href=\"https://academy.claude.com/\" target=\"_blank\" rel=\"noopener\">Anthropic Academy: Introduction to Evals</a>: пройден 23.11"
+          ],
+          "check": "в кейс-стади есть таблица ошибок по типам и одно решение, которое из неё выросло.",
+          "now": "eval на 31 вопрос, hybrid хуже vector.",
           "status": "part",
           "when": "дек",
           "requires": [
@@ -44,10 +122,35 @@ window.ROADMAP = {
         {
           "id": "E4",
           "title": "SQL и pandas",
-          "learn": "JOIN, GROUP BY, CTE, оконные функции, когорты удержания; pandas groupby/merge",
-          "source": "Mode SQL Tutorial (бесплатный); доки pandas",
-          "check": "когорты удержания на открытом датасете подписок, SQL и pandas дают одно число",
-          "now": "не знаю, нужен замер",
+          "learn": [
+            {
+              "label": "Основа",
+              "text": "JOIN, GROUP BY, HAVING"
+            },
+            {
+              "label": "Структура запроса",
+              "text": "CTE и подзапросы"
+            },
+            {
+              "label": "Оконные функции",
+              "text": "<code>ROW_NUMBER</code>, <code>LAG</code>, накопительные суммы"
+            },
+            {
+              "label": "Аналитика",
+              "text": "когорты удержания, воронки"
+            },
+            {
+              "label": "pandas",
+              "text": "groupby, merge, pivot"
+            }
+          ],
+          "sources": [
+            "<a href=\"https://sqlbolt.com/\" target=\"_blank\" rel=\"noopener\">SQLBolt</a>: основа, интерактивные задачи",
+            "<a href=\"https://mode.com/sql-tutorial/\" target=\"_blank\" rel=\"noopener\">Mode SQL Tutorial</a>: продвинутая часть, оконные функции",
+            "<a href=\"https://pandas.pydata.org/docs/user_guide/index.html\" target=\"_blank\" rel=\"noopener\">pandas: User Guide</a>"
+          ],
+          "check": "когорты удержания на открытом датасете подписок, SQL и pandas дают одно и то же число.",
+          "now": "не знаю, нужен замер.",
           "status": "todo",
           "when": "янв",
           "requires": []
@@ -55,10 +158,26 @@ window.ROADMAP = {
         {
           "id": "E5",
           "title": "Техинтервью",
-          "learn": "Python-задачи уровня easy/medium; system design LLM-приложения: данные, retrieval, evals, стоимость, латентность",
-          "source": "NeetCode 150 (выборочно 40 задач); Huyen, гл. по архитектуре",
-          "check": "2 mock-интервью: задача за 30 мин, дизайн за 45 мин, вслух на английском",
-          "now": "—",
+          "learn": [
+            {
+              "label": "Код",
+              "text": "задачи easy/medium на Python (массивы, хеш-таблицы, два указателя, деревья)"
+            },
+            {
+              "label": "System design LLM-приложения",
+              "text": "данные → retrieval → модель → evals → стоимость и латентность"
+            },
+            {
+              "label": "Вслух",
+              "text": "рассуждать на английском, пока пишешь"
+            }
+          ],
+          "sources": [
+            "<a href=\"https://neetcode.io/practice\" target=\"_blank\" rel=\"noopener\">NeetCode 150</a>: 40 задач выборочно",
+            "<a href=\"https://www.oreilly.com/library/view/ai-engineering/9781098166298/\" target=\"_blank\" rel=\"noopener\">Chip Huyen, AI Engineering</a>: глава про архитектуру AI-приложения"
+          ],
+          "check": "2 mock-интервью вслух на английском: задача за 30 мин, дизайн за 45 мин.",
+          "now": "не начато.",
           "status": "todo",
           "when": "янв–фев",
           "requires": [
@@ -70,10 +189,31 @@ window.ROADMAP = {
         {
           "id": "E6",
           "title": "Деплой",
-          "learn": "Docker, один облачный провайдер (AWS или Azure по вакансиям), CI/CD, логи и мониторинг LLM",
-          "source": "доки Docker; бесплатные fundamentals-курсы провайдера (сертификат не нужен)",
-          "check": "fde-rag в контейнере, запускается в облаке, eval прогоняется в CI",
-          "now": "—",
+          "learn": [
+            {
+              "label": "Контейнеры",
+              "text": "Dockerfile, образ, docker compose"
+            },
+            {
+              "label": "Облако",
+              "text": "один провайдер (AWS или Azure, по вакансиям), базовые сервисы"
+            },
+            {
+              "label": "CI/CD",
+              "text": "GitHub Actions, тесты и evals на каждый push"
+            },
+            {
+              "label": "Наблюдаемость",
+              "text": "логи, трейсы, стоимость запросов к LLM"
+            }
+          ],
+          "sources": [
+            "<a href=\"https://docs.docker.com/get-started/\" target=\"_blank\" rel=\"noopener\">Docker: Get started</a>",
+            "<a href=\"https://aws.amazon.com/training/digital/aws-cloud-practitioner-essentials/\" target=\"_blank\" rel=\"noopener\">AWS Cloud Practitioner Essentials</a>: бесплатно, сертификат не нужен",
+            "<a href=\"https://docs.github.com/en/actions/writing-workflows/quickstart\" target=\"_blank\" rel=\"noopener\">GitHub Actions: Quickstart</a>"
+          ],
+          "check": "fde-rag в контейнере, запускается в облаке, eval прогоняется в CI.",
+          "now": "не начато.",
           "status": "todo",
           "when": "фев",
           "requires": [
@@ -83,10 +223,30 @@ window.ROADMAP = {
         {
           "id": "E7",
           "title": "ML-основы",
-          "learn": "supervised learning, train/val/test, утечки, precision/recall/AUC, базовые модели sklearn",
-          "source": "Géron «Hands-On Machine Learning», гл. 1–3",
-          "check": "одна модель классификации с честной валидацией и выводом «что значит метрика для бизнеса»",
-          "now": "матбаза есть, практики нет",
+          "learn": [
+            {
+              "label": "Постановка",
+              "text": "supervised learning, классификация и регрессия"
+            },
+            {
+              "label": "Валидация",
+              "text": "train/val/test, кросс-валидация, утечки данных"
+            },
+            {
+              "label": "Метрики",
+              "text": "precision, recall, AUC и что они значат для бизнеса"
+            },
+            {
+              "label": "Модели",
+              "text": "линейные, деревья, градиентный бустинг в sklearn"
+            }
+          ],
+          "sources": [
+            "<a href=\"https://www.oreilly.com/library/view/hands-on-machine-learning/9781098125967/\" target=\"_blank\" rel=\"noopener\">Géron, Hands-On Machine Learning</a>: главы 1–3",
+            "<a href=\"https://scikit-learn.org/stable/user_guide.html\" target=\"_blank\" rel=\"noopener\">scikit-learn: User Guide</a>"
+          ],
+          "check": "одна модель классификации с честной валидацией и выводом «что метрика значит для бизнеса».",
+          "now": "матбаза есть, практики нет.",
           "status": "later",
           "when": "фев–мар, для QuantumBlack",
           "requires": [
@@ -101,10 +261,34 @@ window.ROADMAP = {
         {
           "id": "B1",
           "title": "Структурирование",
-          "learn": "MECE, issue tree, hypothesis-driven подход, 80/20, «so what»",
-          "source": "Conn, McLean «Bulletproof Problem Solving», гл. 1–4; Минто, часть 1",
-          "check": "дерево на незнакомую проблему: ветки не пересекаются, гипотеза сверху, 3 первых анализа названы",
-          "now": "на кейсах «15 чисел в голове не держатся» (кейс №5)",
+          "learn": [
+            {
+              "label": "MECE",
+              "text": "разбивать без пересечений и пропусков"
+            },
+            {
+              "label": "Дерево проблемы",
+              "text": "от вопроса к конкретным анализам"
+            },
+            {
+              "label": "Гипотеза сверху",
+              "text": "начать с ответа и проверять его"
+            },
+            {
+              "label": "Приоритет",
+              "text": "80/20, какие ветки считать первыми"
+            },
+            {
+              "label": "So what",
+              "text": "каждый анализ заканчивать выводом"
+            }
+          ],
+          "sources": [
+            "<a href=\"https://www.goodreads.com/search?q=Bulletproof+Problem+Solving\" target=\"_blank\" rel=\"noopener\">Conn, McLean, Bulletproof Problem Solving</a>: главы 1–4",
+            "<a href=\"https://www.goodreads.com/search?q=Minto+Pyramid+Principle\" target=\"_blank\" rel=\"noopener\">Минто, Принцип пирамиды</a>: часть 1"
+          ],
+          "check": "дерево на незнакомую проблему: ветки не пересекаются, гипотеза сверху, первые 3 анализа названы.",
+          "now": "на кейсах «15 чисел в голове не держатся» (кейс №5).",
           "status": "part",
           "when": "дек",
           "requires": []
@@ -112,10 +296,30 @@ window.ROADMAP = {
         {
           "id": "B2",
           "title": "Письмо и слайды",
-          "learn": "пирамида Минто, SCQ, action title, одно сообщение на слайд, какой график под какой вывод",
-          "source": "Минто «Принцип пирамиды» (идёт утром); Zelazny «Say It With Charts»",
-          "check": "5 слайдов по кейсу: человек не в контексте за минуту пересказывает вывод",
-          "now": "Минто читается, памяток мало",
+          "learn": [
+            {
+              "label": "Пирамида",
+              "text": "вывод сверху, доводы под ним"
+            },
+            {
+              "label": "Вступление",
+              "text": "SCQ (ситуация, осложнение, вопрос)"
+            },
+            {
+              "label": "Слайд",
+              "text": "action title, одно сообщение на слайд"
+            },
+            {
+              "label": "Графики",
+              "text": "какой тип под какое сравнение"
+            }
+          ],
+          "sources": [
+            "<a href=\"https://www.goodreads.com/search?q=Minto+Pyramid+Principle\" target=\"_blank\" rel=\"noopener\">Минто, Принцип пирамиды</a>: читается утром",
+            "<a href=\"https://www.goodreads.com/search?q=Zelazny+Say+It+With+Charts\" target=\"_blank\" rel=\"noopener\">Zelazny, Say It With Charts</a>"
+          ],
+          "check": "5 слайдов по кейсу, человек не в контексте за минуту пересказывает вывод.",
+          "now": "Минто читается, памяток мало.",
           "status": "part",
           "when": "дек–янв",
           "requires": [
@@ -125,10 +329,26 @@ window.ROADMAP = {
         {
           "id": "B3",
           "title": "Fit",
-          "learn": "STAR, интервью о личном опыте (McKinsey PEI), резюме в консалтинговом формате",
-          "source": "star-stories; страница интервью на сайте McKinsey",
-          "check": "7 историй по 2–3 мин вслух на английском, два резюме готовы",
-          "now": "STAR 0 из 7",
+          "learn": [
+            {
+              "label": "STAR",
+              "text": "ситуация, задача, действие, результат с цифрой"
+            },
+            {
+              "label": "Интервью о личном опыте",
+              "text": "формат McKinsey PEI (лидерство, влияние, достижение)"
+            },
+            {
+              "label": "Резюме",
+              "text": "консалтинговый формат, глагол + результат в цифре"
+            }
+          ],
+          "sources": [
+            "<a href=\"https://www.mckinsey.com/careers/interviewing\" target=\"_blank\" rel=\"noopener\">McKinsey: Interviewing</a>",
+            "Свои STAR-заготовки"
+          ],
+          "check": "7 историй по 2–3 мин вслух на английском, два резюме готовы.",
+          "now": "STAR 0 из 7.",
           "status": "todo",
           "when": "дек",
           "requires": []
@@ -141,10 +361,27 @@ window.ROADMAP = {
         {
           "id": "S1",
           "title": "Каркасы",
-          "learn": "profitability, market entry, growth, pricing, M&A, operations; как кастомизировать каркас, а не зачитывать",
-          "source": "Cosentino «Case in Point»; Victor Cheng, видео LOMS; кейсы-шпаргалка",
-          "check": "каркас под незнакомый кейс за 2 мин, интервьюер не слышит шаблон",
-          "now": "9 кейсов, счёт 6–8/14",
+          "learn": [
+            {
+              "label": "Типы кейсов",
+              "text": "прибыльность, выход на рынок, рост, pricing, M&amp;A, операции"
+            },
+            {
+              "label": "Кастомизация",
+              "text": "каркас под конкретный кейс, а не шаблон"
+            },
+            {
+              "label": "Ведение кейса",
+              "text": "уточняющие вопросы, синтез в конце"
+            }
+          ],
+          "sources": [
+            "<a href=\"https://www.goodreads.com/search?q=Cosentino+Case+in+Point\" target=\"_blank\" rel=\"noopener\">Cosentino, Case in Point</a>",
+            "<a href=\"https://www.caseinterview.com/\" target=\"_blank\" rel=\"noopener\">Victor Cheng: Case Interview</a>",
+            "Своя шпаргалка по кейсам"
+          ],
+          "check": "каркас под незнакомый кейс за 2 мин, интервьюер не слышит шаблон.",
+          "now": "9 кейсов, счёт 6–8/14.",
           "status": "part",
           "when": "дек–янв",
           "requires": [
@@ -154,10 +391,27 @@ window.ROADMAP = {
         {
           "id": "S2",
           "title": "Счёт",
-          "learn": "market sizing сверху и снизу, счёт в уме с нулями и процентами, чтение графиков",
-          "source": "Case in Point, гл. по sizing; тренажёры счёта PrepLounge / RocketBlocks",
-          "check": "10 вычислений подряд без ошибки в нулях; sizing за 5 мин с проверкой здравым смыслом",
-          "now": "ошибки в нулях на A/B 25.10",
+          "learn": [
+            {
+              "label": "Market sizing",
+              "text": "сверху вниз и снизу вверх, проверка здравым смыслом"
+            },
+            {
+              "label": "Счёт в уме",
+              "text": "нули, проценты, деление"
+            },
+            {
+              "label": "Графики",
+              "text": "быстро найти главное на слайде с данными"
+            }
+          ],
+          "sources": [
+            "<a href=\"https://www.goodreads.com/search?q=Cosentino+Case+in+Point\" target=\"_blank\" rel=\"noopener\">Cosentino, Case in Point</a>: главы про sizing",
+            "<a href=\"https://www.rocketblocks.me/\" target=\"_blank\" rel=\"noopener\">RocketBlocks</a>: тренажёры счёта и графиков",
+            "<a href=\"https://www.preplounge.com/\" target=\"_blank\" rel=\"noopener\">PrepLounge</a>: тренажёр счёта в уме"
+          ],
+          "check": "10 вычислений подряд без ошибки в нулях; sizing за 5 мин с проверкой здравым смыслом.",
+          "now": "ошибки в нулях на A/B 25.10.",
           "status": "todo",
           "when": "янв",
           "requires": [
@@ -167,10 +421,27 @@ window.ROADMAP = {
         {
           "id": "S3",
           "title": "Финансы",
-          "learn": "✓ отчётность, модель, DCF, карта связей. Дальше: мультипликаторы и логика M&A",
-          "source": "10-skills, справки learning/reference/; Damodaran «The Little Book of Valuation»",
-          "check": "DCF и мультипликаторы дали разные числа, и я говорю, какому верю и почему",
-          "now": "ступени 1–3 пройдены, путаница блоков cash flow",
+          "learn": [
+            {
+              "label": "Пройдено",
+              "text": "три отчёта, модель Allegro, DCF, карта связей"
+            },
+            {
+              "label": "Дальше",
+              "text": "мультипликаторы (EV/EBITDA, P/E) и когда им верить"
+            },
+            {
+              "label": "Дальше",
+              "text": "логика M&amp;A: синергии, премия, кто платит"
+            }
+          ],
+          "sources": [
+            "Свои справки в <code>learning/reference/</code>",
+            "<a href=\"https://www.goodreads.com/search?q=Damodaran+Little+Book+of+Valuation\" target=\"_blank\" rel=\"noopener\">Damodaran, The Little Book of Valuation</a>",
+            "<a href=\"https://pages.stern.nyu.edu/~adamodar/New_Home_Page/webcastvalonline.htm\" target=\"_blank\" rel=\"noopener\">Damodaran: лекции по оценке</a>"
+          ],
+          "check": "DCF и мультипликаторы дали разные числа, и я говорю, какому верю и почему.",
+          "now": "ступени 1–3 пройдены, путаница блоков cash flow.",
           "status": "done",
           "when": "ступени 1–3 пройдены",
           "requires": []
@@ -178,10 +449,27 @@ window.ROADMAP = {
         {
           "id": "S4",
           "title": "Юнит-экономика и pricing",
-          "learn": "LTV/CAC, churn, NRR, payback, когорты; value-based pricing, пакеты, эластичность",
-          "source": "learning/reference/pricing-справка.md; Ramanujam, Tacke «Monetizing Innovation»",
-          "check": "юнит-экономика своего продукта на 1 странице + одна идея pricing с расчётом эффекта",
-          "now": "домен знаю по работе, системно нет",
+          "learn": [
+            {
+              "label": "Метрики подписки",
+              "text": "LTV, CAC, churn, NRR, payback"
+            },
+            {
+              "label": "Когорты",
+              "text": "как читать удержание"
+            },
+            {
+              "label": "Pricing",
+              "text": "value-based, пакеты, эластичность"
+            }
+          ],
+          "sources": [
+            "Своя справка <code>learning/reference/pricing-справка.md</code>",
+            "<a href=\"https://www.goodreads.com/search?q=Monetizing+Innovation\" target=\"_blank\" rel=\"noopener\">Ramanujam, Tacke, Monetizing Innovation</a>",
+            "<a href=\"https://a16z.com/16-startup-metrics/\" target=\"_blank\" rel=\"noopener\">a16z: 16 Startup Metrics</a>"
+          ],
+          "check": "юнит-экономика своего продукта на 1 странице + одна идея pricing с расчётом эффекта.",
+          "now": "домен знаю по работе, системно нет.",
           "status": "todo",
           "when": "фев",
           "requires": [
@@ -191,10 +479,31 @@ window.ROADMAP = {
         {
           "id": "S5",
           "title": "Стратегия",
-          "learn": "5 сил Портера, цепочка ценности, конкурентное преимущество, ядро стратегии Rumelt, сетевые эффекты платформ",
-          "source": "Rumelt «Good Strategy / Bad Strategy»; Stratechery (выборочно)",
-          "check": "памятка «стратегия Allegro за 3 года: в чём преимущество и что его угрожает», 1 страница",
-          "now": "—",
+          "learn": [
+            {
+              "label": "Отрасль",
+              "text": "5 сил Портера"
+            },
+            {
+              "label": "Компания",
+              "text": "цепочка ценности, источник конкурентного преимущества"
+            },
+            {
+              "label": "Хорошая стратегия",
+              "text": "ядро по Rumelt (диагноз, политика, действия)"
+            },
+            {
+              "label": "Платформы",
+              "text": "сетевые эффекты, агрегаторы"
+            }
+          ],
+          "sources": [
+            "<a href=\"https://hbr.org/2008/01/the-five-competitive-forces-that-shape-strategy\" target=\"_blank\" rel=\"noopener\">Porter: The Five Competitive Forces That Shape Strategy (HBR)</a>",
+            "<a href=\"https://www.goodreads.com/search?q=Rumelt+Good+Strategy+Bad+Strategy\" target=\"_blank\" rel=\"noopener\">Rumelt, Good Strategy / Bad Strategy</a>",
+            "<a href=\"https://stratechery.com/2015/aggregation-theory/\" target=\"_blank\" rel=\"noopener\">Stratechery: Aggregation Theory</a>"
+          ],
+          "check": "памятка на 1 страницу «стратегия Allegro на 3 года: в чём преимущество и что ему угрожает».",
+          "now": "не начато.",
           "status": "todo",
           "when": "фев–мар",
           "requires": [
@@ -204,10 +513,27 @@ window.ROADMAP = {
         {
           "id": "S6",
           "title": "Tech и AI-стратегия",
-          "learn": "цифровая трансформация, где GenAI создаёт ценность, операционная модель внедрения, оценка эффекта",
-          "source": "McKinsey «The economic potential of generative AI»; свой кейс AI-adoption",
-          "check": "памятка «где AI окупается у клиента X» + свой кейс за 3 мин вслух",
-          "now": "есть свой кейс, не оформлен",
+          "learn": [
+            {
+              "label": "Трансформация",
+              "text": "цифровая трансформация и операционная модель"
+            },
+            {
+              "label": "GenAI",
+              "text": "где создаёт ценность, как считать эффект"
+            },
+            {
+              "label": "Внедрение",
+              "text": "почему пилоты не доходят до продакшна"
+            }
+          ],
+          "sources": [
+            "<a href=\"https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier\" target=\"_blank\" rel=\"noopener\">McKinsey: The economic potential of generative AI</a>",
+            "<a href=\"https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai\" target=\"_blank\" rel=\"noopener\">McKinsey: The state of AI</a>",
+            "Свой кейс AI-adoption на работе"
+          ],
+          "check": "памятка «где AI окупается у клиента X» + свой кейс за 3 мин вслух.",
+          "now": "свой кейс есть, не оформлен.",
           "status": "todo",
           "when": "мар",
           "requires": [
@@ -217,10 +543,26 @@ window.ROADMAP = {
         {
           "id": "S7",
           "title": "Live-кейсы",
-          "learn": "всё выше под давлением, на английском, с партнёром",
-          "source": "PrepLounge, партнёры по кейсам",
-          "check": "11+/14 три раза подряд → прямые подачи",
-          "now": "live 0",
+          "learn": [
+            {
+              "label": "Под давлением",
+              "text": "всё выше вслух, с таймером"
+            },
+            {
+              "label": "На английском",
+              "text": "с партнёром, а не одному"
+            },
+            {
+              "label": "Разбор",
+              "text": "после каждого кейса 3 строки, где потерял баллы"
+            }
+          ],
+          "sources": [
+            "<a href=\"https://www.preplounge.com/\" target=\"_blank\" rel=\"noopener\">PrepLounge</a>: партнёры и банк кейсов",
+            "Своя шпаргалка по кейсам"
+          ],
+          "check": "11+/14 три раза подряд → прямые подачи.",
+          "now": "live 0.",
           "status": "todo",
           "when": "янв → апр",
           "requires": [

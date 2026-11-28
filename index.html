@@ -82,6 +82,24 @@ aside.drawer.on{transform:none;visibility:visible;box-shadow:-8px 0 30px rgba(0,
 .badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;border:1.5px solid}
 .badge.done{color:var(--done);border-color:var(--done)}.badge.part{color:var(--part);border-color:var(--part)}
 .badge.todo,.badge.later{color:var(--todo);border-color:var(--todo)}
+.drawer .when{color:var(--muted);font-size:14px}
+.drawer h4{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:22px 0 8px;font-weight:600}
+.drawer ul{margin:0;padding:0;list-style:none}
+.learn li{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.learn li:first-child{border-top:0}
+.learn b{font-weight:600}
+.src li{padding:5px 0 5px 18px;position:relative}
+.src li::before{content:"↗";position:absolute;left:0;color:var(--muted);font-size:13px;top:6px}
+.drawer a{color:var(--accent);text-decoration:none;font-weight:500}
+.drawer a:hover{text-decoration:underline}
+.drawer code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.card h4{margin:0 0 6px}
+.card p{margin:0;font-size:14px}
+.card.check{border-color:var(--done)}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.learn li{grid-template-columns:1fr;gap:2px}.cards,.links{grid-template-columns:1fr}}
 .drawer dl{margin:18px 0 0}
 .drawer dt{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:16px}
 .drawer dd{margin:4px 0 0}
@@ -185,18 +203,23 @@ function chips(ids){ return ids.length ? `<div class="chips">${ids.map(i => `<bu
 function open(id, push=true){
   const n = byId[id]; if (!n) return;
   lastFocus = lastFocus || document.activeElement;
+  const learn = n.learn.map(x => `<li>${x.label ? `<b>${esc(x.label)}</b>` : ''}<span>${x.text}</span></li>`).join('');
   document.getElementById('dBody').innerHTML = `
     <span class="badge ${n.status}">${STATUS[n.status]}</span>
     <h3 id="dTitle">${n.id} · ${esc(n.title)}</h3>
-    <div style="color:var(--muted);font-size:14px">${esc(n.when)}</div>
-    <dl>
-      <dt>Что выучить</dt><dd>${esc(n.learn)}</dd>
-      <dt>Источник</dt><dd>${esc(n.source)}</dd>
-      <dt>Пройдено, когда</dt><dd>${esc(n.check)}</dd>
-      <dt>Сейчас</dt><dd>${esc(n.now)}</dd>
-      <dt>Сначала</dt><dd>${chips(n.requires)}</dd>
-      <dt>Открывает</dt><dd>${chips(unlocks[n.id] || [])}</dd>
-    </dl>`;
+    <div class="when">${esc(n.when)}</div>
+    <h4>Что выучить</h4>
+    <ul class="learn">${learn}</ul>
+    <h4>Источники</h4>
+    <ul class="src">${n.sources.map(x => `<li>${x}</li>`).join('')}</ul>
+    <div class="cards">
+      <div class="card check"><h4>Пройдено, когда</h4><p>${n.check}</p></div>
+      <div class="card now"><h4>Сейчас</h4><p>${n.now}</p></div>
+    </div>
+    <div class="links">
+      <div><h4>Сначала</h4>${chips(n.requires)}</div>
+      <div><h4>Открывает</h4>${chips(unlocks[n.id] || [])}</div>
+    </div>`;
   drawer.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => open(b.dataset.go)));
   drawer.classList.add('on'); scrim.classList.add('on'); drawer.setAttribute('aria-hidden','false');
   document.getElementById('close').focus();

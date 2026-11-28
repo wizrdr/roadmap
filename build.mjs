@@ -8,27 +8,42 @@ const md = readFileSync(SRC, 'utf8');
 // The site is public: employer-internal details stay in the vault.
 const REDACT = [
   [/\s*\(dev ч\/SP [^)]*\)/g, ''],
-  [/\(Magnus\)/g, ''],
+  [/\s*\(Magnus\)/g, ''],
   [/Magnus/g, 'внутренние данные'],
 ];
 
-const clean = (s) => {
-  let t = s
-    .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2')
-    .replace(/\[\[([^\]]+)\]\]/g, (_, p) => { const seg = p.split('#')[0].split('/'); const last = seg.pop(); return /^00-index$/.test(last) && seg.length ? seg.pop() : last; })
-    .replace(/`([^`]+)`/g, '$1')
-    .trim();
-  for (const [re, to] of REDACT) t = t.replace(re, to);
-  return t.replace(/\s{2,}/g, ' ').replace(/ ,/g, ',').trim();
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+const wikiText = (target, alias) => {
+  if (alias) return alias;
+  const seg = target.split('#')[0].split('/');
+  const last = seg.pop();
+  return /^00-index$/.test(last) && seg.length ? seg.pop() : last;
 };
+
+// Markdown inline → safe HTML: links, `code`, wiki-links as plain text.
+const inline = (s) => {
+  let t = s.trim();
+  for (const [re, to] of REDACT) t = t.replace(re, to);
+  t = t.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, a, b) => wikiText(a, b));
+  const links = [];
+  t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, text, url) => {
+    links.push(`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`);
+    return `\u0000${links.length - 1}\u0000`;
+  });
+  t = esc(t).replace(/`([^`]+)`/g, '<code>$1</code>');
+  t = t.replace(/\u0000(\d+)\u0000/g, (_, i) => links[+i]);
+  return t.replace(/\s{2,}/g, ' ').replace(/ ,/g, ',');
+};
+
+const plain = (s) => inline(s).replace(/<[^>]+>/g, '');
 
 const mermaid = md.match(/```mermaid\n([\s\S]*?)```/)[1];
 
 const nodeMeta = {};
 for (const m of mermaid.matchAll(/^\s*([A-Z]\d)\["([^"]+)"\]:::(\w+)/gm)) {
   const parts = m[2].split('<br/>');
-  const when = parts.length > 1 ? parts[parts.length - 1] : '';
-  nodeMeta[m[1]] = { status: m[3], when };
+  nodeMeta[m[1]] = { status: m[3], when: parts.length > 1 ? parts[parts.length - 1] : '' };
 }
 
 const edges = [];
@@ -38,41 +53,60 @@ for (const line of mermaid.split('\n')) {
   for (let i = 0; i + 1 < ids.length; i++) if (ids[i] && ids[i + 1]) edges.push([ids[i], ids[i + 1]]);
 }
 
+const section = md.split('## Узлы')[1].split('\n## ')[0];
 const branches = [];
-let current = null;
-for (const line of md.split('\n')) {
-  const h = line.match(/^### (.+)/);
-  if (h) {
-    current = { title: h[1].trim(), nodes: [] };
-    branches.push(current);
-    continue;
+for (const bChunk of section.split(/^### /m).slice(1)) {
+  const [bTitle, ...rest] = bChunk.split('\n');
+  const branch = { title: bTitle.trim(), nodes: [] };
+  for (const nChunk of rest.join('\n').split(/^#### /m).slice(1)) {
+    const head = nChunk.split('\n')[0].match(/^([A-Z]\d)\s*·\s*(.+)$/);
+    if (!head) continue;
+    const [, id, title] = head;
+    const list = (label) => {
+      const block = nChunk.split(`**${label}**`)[1];
+      if (!block) return [];
+      const items = [];
+      for (const line of block.split('\n').slice(1)) {
+        if (/^\s*-\s+/.test(line)) items.push(line.replace(/^\s*-\s+/, ''));
+        else if (line.trim()) break;
+      }
+      return items;
+    };
+    const field = (label) => nChunk.match(new RegExp(`\\*\\*${label}:\\*\\*\\s*(.+)`))?.[1] ?? '';
+    branch.nodes.push({
+      id,
+      title: plain(title),
+      learn: list('Что выучить').map((x) => {
+        const m = x.match(/^([^:]{2,40}):\s+(.+)$/);
+        return m ? { label: plain(m[1]), text: inline(m[2]) } : { label: '', text: inline(x) };
+      }),
+      sources: list('Источники').map(inline),
+      check: inline(field('Пройдено, когда')),
+      now: inline(field('Сейчас')),
+      status: nodeMeta[id]?.status ?? 'todo',
+      when: nodeMeta[id]?.when ?? '',
+      requires: edges.filter(([, b]) => b === id).map(([a]) => a),
+    });
   }
-  if (line.startsWith('## ')) current = null;
-  const row = current && line.match(/^\|\s*([A-Z]\d) ([^|]+)\|(.+)\|\s*$/);
-  if (!row) continue;
-  const [learn, source, check, now] = row[3].split('|').map(clean);
-  const id = row[1];
-  current.nodes.push({
-    id,
-    title: clean(row[2]),
-    learn, source, check, now,
-    status: nodeMeta[id]?.status ?? 'todo',
-    when: nodeMeta[id]?.when ?? '',
-    requires: edges.filter(([, b]) => b === id).map(([a]) => a),
-  });
+  branches.push(branch);
 }
 
 const months = [];
 const mBlock = md.split('## Порядок по месяцам')[1] ?? '';
 for (const line of mBlock.split('\n')) {
   const r = line.match(/^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$/);
-  if (r && !/^-+$/.test(r[1]) && r[1] !== 'Месяц') months.push({ month: clean(r[1]), eng: clean(r[2]), str: clean(r[3]) });
+  if (r && !/^-+$/.test(r[1]) && r[1] !== 'Месяц') months.push({ month: plain(r[1]), eng: plain(r[2]), str: plain(r[3]) });
 }
 
-const background = [...mermaid.matchAll(/^\s*L\d\["([^"]+)"\]/gm)].map((m) => clean(m[1].replace(/<br\/>/g, ' ')));
+const background = [...mermaid.matchAll(/^\s*L\d\["([^"]+)"\]/gm)].map((m) => plain(m[1].replace(/<br\/>/g, ' ')));
 
 const updated = md.match(/^updated: (.+)$/m)?.[1] ?? '';
 const data = { updated, branches, months, background };
 writeFileSync(new URL('./data.js', import.meta.url), 'window.ROADMAP = ' + JSON.stringify(data, null, 2) + ';\n');
-const n = branches.reduce((a, b) => a + b.nodes.length, 0);
-console.log(`data.js: ${branches.length} веток, ${n} узлов, ${months.length} месяцев, обновлено ${updated}`);
+const nodes = branches.flatMap((b) => b.nodes);
+const empty = nodes.filter((n) => !n.learn.length || !n.sources.length || !n.check || !n.now).map((n) => n.id);
+console.log(`data.js: ${branches.length} веток, ${nodes.length} узлов, ${months.length} месяцев, обновлено ${updated}`);
+if (empty.length) {
+  console.error(`Пустые блоки у узлов: ${empty.join(', ')}`);
+  process.exit(1);
+}
