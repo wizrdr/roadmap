@@ -99,10 +99,17 @@ for (const line of mBlock.split('\n')) {
   if (r && !/^-+$/.test(r[1]) && r[1] !== 'Месяц') months.push({ month: plain(r[1]), eng: plain(r[2]), str: plain(r[3]) });
 }
 
-const background = [...mermaid.matchAll(/^\s*L\d\["([^"]+)"\]/gm)].map((m) => plain(m[1].replace(/<br\/>/g, ' ')));
+const track = [];
+const tBlock = (md.split('## Карьерный трек')[1] ?? '').split('\n## ')[0];
+for (const line of tBlock.split('\n')) {
+  const r = line.match(/^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$/);
+  if (r && !/^-+$/.test(r[1]) && r[1] !== 'Когда') track.push({ when: plain(r[1]), step: plain(r[2]), where: plain(r[3]), cond: plain(r[4]) });
+}
+
+const background =[...mermaid.matchAll(/^\s*L\d\["([^"]+)"\]/gm)].map((m) => plain(m[1].replace(/<br\/>/g, ' ')));
 
 const updated = md.match(/^updated: (.+)$/m)?.[1] ?? '';
-const data = { updated, branches, months, background };
+const data = { updated, track, branches, months, background };
 const js = 'window.ROADMAP = ' + JSON.stringify(data, null, 2) + ';\n';
 writeFileSync(new URL('./data.js', import.meta.url), js);
 // Pages caches data.js for 10 min; a content hash in the URL makes a new index.html fetch the matching data.
@@ -114,7 +121,8 @@ if (nextHtml === html && !html.includes(`data.js?v=${v}`)) throw new Error('inde
 writeFileSync(indexUrl, nextHtml);
 const nodes = branches.flatMap((b) => b.nodes);
 const empty = nodes.filter((n) => !n.learn.length || !n.sources.length || !n.check || !n.now).map((n) => n.id);
-console.log(`data.js: ${branches.length} веток, ${nodes.length} узлов, ${months.length} месяцев, обновлено ${updated}`);
+if (!track.length) throw new Error('roadmap.md: таблица «Карьерный трек» не найдена');
+console.log(`data.js: ${track.length} шагов трека, ${branches.length} веток,${nodes.length} узлов, ${months.length} месяцев, обновлено ${updated}`);
 if (empty.length) {
   console.error(`Пустые блоки у узлов: ${empty.join(', ')}`);
   process.exit(1);
