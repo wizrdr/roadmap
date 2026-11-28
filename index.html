@@ -160,8 +160,6 @@ const SUB = {'Инженерный вход':'первым, подачи с ян
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let byId = {}, unlocks = {};
 
-if (window.ROADMAP) render(window.ROADMAP);
-else document.getElementById('lanes').innerHTML = '<p>Не удалось загрузить data.js.</p>';
 
 function render(d){
   const order = ['Инженерный вход','Общая база','Прямой вход'];
@@ -233,6 +231,8 @@ function close(){
 document.getElementById('close').addEventListener('click', close);
 scrim.addEventListener('click', close);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('on')) close(); });
+if (window.ROADMAP) render(window.ROADMAP);
+else document.getElementById('lanes').innerHTML = '<p>Не удалось загрузить data.js.</p>';
 </script>
 </body>
 </html>
