@@ -126,7 +126,7 @@ window.ROADMAP = {
           "id": "B3",
           "title": "Fit",
           "learn": "STAR, интервью о личном опыте (McKinsey PEI), резюме в консалтинговом формате",
-          "source": "00-index; страница интервью на сайте McKinsey",
+          "source": "star-stories; страница интервью на сайте McKinsey",
           "check": "7 историй по 2–3 мин вслух на английском, два резюме готовы",
           "now": "STAR 0 из 7",
           "status": "todo",

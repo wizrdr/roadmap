@@ -15,7 +15,7 @@ const REDACT = [
 const clean = (s) => {
   let t = s
     .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2')
-    .replace(/\[\[([^\]]+)\]\]/g, (_, p) => p.split('/').pop().split('#')[0])
+    .replace(/\[\[([^\]]+)\]\]/g, (_, p) => { const seg = p.split('#')[0].split('/'); const last = seg.pop(); return /^00-index$/.test(last) && seg.length ? seg.pop() : last; })
     .replace(/`([^`]+)`/g, '$1')
     .trim();
   for (const [re, to] of REDACT) t = t.replace(re, to);
