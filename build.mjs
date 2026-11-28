@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
@@ -102,7 +103,15 @@ const background = [...mermaid.matchAll(/^\s*L\d\["([^"]+)"\]/gm)].map((m) => pl
 
 const updated = md.match(/^updated: (.+)$/m)?.[1] ?? '';
 const data = { updated, branches, months, background };
-writeFileSync(new URL('./data.js', import.meta.url), 'window.ROADMAP = ' + JSON.stringify(data, null, 2) + ';\n');
+const js = 'window.ROADMAP = ' + JSON.stringify(data, null, 2) + ';\n';
+writeFileSync(new URL('./data.js', import.meta.url), js);
+// Pages caches data.js for 10 min; a content hash in the URL makes a new index.html fetch the matching data.
+const v = createHash('sha256').update(js).digest('hex').slice(0, 10);
+const indexUrl = new URL('./index.html', import.meta.url);
+const html = readFileSync(indexUrl, 'utf8');
+const nextHtml = html.replace(/<script src="data\.js(\?v=[0-9a-f]+)?"><\/script>/, `<script src="data.js?v=${v}"></script>`);
+if (nextHtml === html && !html.includes(`data.js?v=${v}`)) throw new Error('index.html: тег data.js не найден');
+writeFileSync(indexUrl, nextHtml);
 const nodes = branches.flatMap((b) => b.nodes);
 const empty = nodes.filter((n) => !n.learn.length || !n.sources.length || !n.check || !n.now).map((n) => n.id);
 console.log(`data.js: ${branches.length} веток, ${nodes.length} узлов, ${months.length} месяцев, обновлено ${updated}`);
