@@ -20,6 +20,12 @@ window.ROADMAP = {
       "cond": "кейсы 11+/14"
     },
     {
+      "when": "Июнь 2027",
+      "step": "Польский B2",
+      "where": "экзамен 12–13.06, темы по месяцам в ROADMAP-B2",
+      "cond": "замеры 28.02 и 04.04: любой модуль <50% → в июне B1; B2 открывает QB и BCG"
+    },
+    {
       "when": "2028",
       "step": "Смена роли №2: консультант",
       "where": "изнутри Accenture в Data & AI Strategy; или QB, BCG Platinion",
