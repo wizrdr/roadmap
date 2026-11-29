@@ -42,8 +42,8 @@ header p{margin:0;color:var(--muted);max-width:720px}
 .trunk{display:flex;justify-content:center;margin:36px 0 6px}
 .root{background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:12px;font-weight:700;text-align:center;box-shadow:var(--shadow)}
 .root small{display:block;font-weight:500;opacity:.75}
-.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative;margin-top:28px}
-.lanes::before{content:"";position:absolute;left:16.6%;right:16.6%;top:-28px;height:28px;border:2px solid var(--rail);border-bottom:0;border-radius:14px 14px 0 0}
+.lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;margin-top:28px}
+.lanes::before{content:"";position:absolute;left:12.5%;right:12.5%;top:-28px;height:28px;border:2px solid var(--rail);border-bottom:0;border-radius:14px 14px 0 0}
 .lane h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 4px;text-align:center}
 .lane .sub{font-size:13px;color:var(--muted);text-align:center;margin:0 0 18px}
 .nodes{display:flex;flex-direction:column;align-items:stretch;gap:22px;position:relative}
@@ -116,6 +116,7 @@ aside.drawer.on{transform:none;visibility:visible;box-shadow:-8px 0 30px rgba(0,
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:3px 9px;cursor:pointer}
 
+@media (max-width:1060px) and (min-width:821px){.lanes{grid-template-columns:repeat(2,1fr)}.lanes::before{display:none}}
 @media (max-width:820px){
   .wrap{padding-top:28px}
   .lanes{grid-template-columns:1fr;gap:40px}
@@ -127,7 +128,7 @@ aside.drawer.on{transform:none;visibility:visible;box-shadow:-8px 0 30px rgba(0,
 <div class="wrap">
   <header>
     <h1>Roadmap: консалтинг</h1>
-    <p>Два входа: инженерный первым (AI-инженер в Accenture, подачи с января), прямой весной. Узел пройден, когда выполнена его проверка, а не когда дочитана книга. Нажми на узел, чтобы увидеть теорию, источник и проверку.</p>
+    <p>Два входа: инженерный первым (AI-инженер в Accenture, подачи с января), прямой весной, польский к B2 отдельной веткой. Узел пройден, когда выполнена его проверка, а не когда дочитана книга. Нажми на узел, чтобы увидеть теорию, источник и проверку.</p>
   </header>
   <div class="meta">
     <div class="progress"><div class="bar" id="bar"></div><small id="ptext"></small></div>
@@ -168,16 +169,16 @@ aside.drawer.on{transform:none;visibility:visible;box-shadow:-8px 0 30px rgba(0,
   <div id="dBody"></div>
 </aside>
 
-<script src="data.js?v=dca40b6e95"></script>
+<script src="data.js?v=7e8d6c823b"></script>
 <script>
 const STATUS = {done:'пройдено', part:'база есть', todo:'не начато', later:'позже'};
-const SUB = {'Инженерный вход':'первым, подачи с января','Общая база':'нужна обоим входам','Прямой вход':'подачи весной'};
+const SUB = {'Инженерный вход':'первым, подачи с января','Общая база':'нужна обоим входам','Прямой вход':'подачи весной','Польский B2':'экзамен 12–13.06, ≈10 ч в неделю'};
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let byId = {}, unlocks = {};
 
 
 function render(d){
-  const order = ['Инженерный вход','Общая база','Прямой вход'];
+  const order = ['Инженерный вход','Общая база','Прямой вход','Польский B2'];
   const branches = [...d.branches].sort((a,b) => order.indexOf(a.title) - order.indexOf(b.title));
   branches.forEach(b => b.nodes.forEach(n => { byId[n.id] = n; n.requires.forEach(r => (unlocks[r] ||= []).push(n.id)); }));
 

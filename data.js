@@ -629,6 +629,223 @@ window.ROADMAP = {
           ]
         }
       ]
+    },
+    {
+      "title": "Польский B2",
+      "nodes": [
+        {
+          "id": "P1",
+          "title": "Дыры B1: формы и согласование",
+          "learn": [
+            {
+              "label": "Настоящее время",
+              "text": "все группы, -ić/-yć (proszą), -ować (kupują), -ać (zastanawiają), nieregularne wieźć, piec, biec, móc"
+            },
+            {
+              "label": "Мн. ч.",
+              "text": "męskoosobowe и niemęskoosobowe, прилагательное на -e (gry komputerowe)"
+            },
+            {
+              "label": "Числительные",
+              "text": "dwaj, czterej, ośmiu, dwustu, kilku"
+            },
+            {
+              "label": "Pisanie",
+              "text": "официальное письмо, Szanowna Pani…, Z poważaniem"
+            },
+            {
+              "label": "Mówienie",
+              "text": "мнение с обоснованием, 2 минуты на запись"
+            }
+          ],
+          "sources": [
+            "Gramatyka z kulturą. Przez osoby: спряжение",
+            "Gramatyka z kulturą. Przez przypadki: мн. ч. и числительные",
+            "Карточки ошибок 29.11 в Lesson Log"
+          ],
+          "check": "задание IV (настоящее/будущее) из аркуша B1 ≥8/10, в эссе ни одной ошибки -y/-e во мн. ч.",
+          "now": "29.11 gramatyka ≈69%, задание IV 3/10, мн. ч. на -e 5 ошибок в эссе.",
+          "status": "part",
+          "when": "дек",
+          "requires": []
+        },
+        {
+          "id": "P2",
+          "title": "Связность и трансформации",
+          "learn": [
+            {
+              "label": "Союзы B2",
+              "text": "natomiast, zaś, toteż, mimo że, zanim, im… tym"
+            },
+            {
+              "label": "Трансформации",
+              "text": "zamiana zdań pojedynczych ↔ złożonych, тот же смысл другой конструкцией"
+            },
+            {
+              "label": "Косвенная речь",
+              "text": "powiedziała, żebym poszedł"
+            },
+            {
+              "label": "Pisanie",
+              "text": "rozprawka, аргументы за и против со связками, 260 слов"
+            },
+            {
+              "label": "Mówienie",
+              "text": "пересказ статьи и комментарий"
+            }
+          ],
+          "sources": [
+            "<a href=\"https://api.sejm.gov.pl/eli/acts/DU/2016/405/text.pdf\" target=\"_blank\" rel=\"noopener\">Стандарты экзамена B2, Dz.U. 2016 poz. 405</a>: раздел F, składnia",
+            "Dyskusja z kulturą: аргументация"
+          ],
+          "check": "трансформации (задание VI) ≥4/5, rozprawka 260 слов за 60 минут.",
+          "now": "задание VI 2/5 на 27.09 и 29.11, самый длинный текст ≈145 слов.",
+          "status": "todo",
+          "when": "янв",
+          "requires": [
+            "P1"
+          ]
+        },
+        {
+          "id": "P3",
+          "title": "Условные и деловое письмо",
+          "learn": [
+            {
+              "label": "Условные",
+              "text": "jeśli (реальное), jeślibym (возможное), gdybym… -łbym (нереальное, в прошлом)"
+            },
+            {
+              "label": "Вид глагола",
+              "text": "несов. для повторов (spędzalibyśmy), сов. для одного раза"
+            },
+            {
+              "label": "Pisanie",
+              "text": "list motywacyjny и CV, они же пойдут в польские подачи"
+            },
+            {
+              "label": "Mówienie",
+              "text": "доклад 3 минуты и ответы на вопросы"
+            }
+          ],
+          "sources": [
+            "Gramatyka z kulturą. Przez osoby: tryby и aspekt",
+            "<a href=\"https://certyfikatpolski.pl/o-egzaminie/testy-egzaminacyjne-z-poprzednich-lat/\" target=\"_blank\" rel=\"noopener\">Аркуши B2 прошлых лет</a>: модуль gramatyka"
+          ],
+          "check": "замер 28.02, грамматика из реального аркуша B2 ≥50%.",
+          "now": "tryb przypuszczający 7/10 на B1, условные B2 не начаты.",
+          "status": "todo",
+          "when": "фев",
+          "requires": [
+            "P2"
+          ]
+        },
+        {
+          "id": "P4",
+          "title": "Причастия и страдательный залог",
+          "learn": [
+            {
+              "label": "Причастия",
+              "text": "czytający, zmęczony, zrobiony, сначала узнавать в тексте, потом строить"
+            },
+            {
+              "label": "Страдательный залог",
+              "text": "jest myty, został zbudowany przez…"
+            },
+            {
+              "label": "Безличные формы",
+              "text": "czyta się, zrobiono, otwarto"
+            },
+            {
+              "label": "Pisanie",
+              "text": "sprawozdanie и recenzja"
+            },
+            {
+              "label": "Mówienie",
+              "text": "дискуссия, аргумент и контраргумент в официальном регистре"
+            }
+          ],
+          "sources": [
+            "<a href=\"https://api.sejm.gov.pl/eli/acts/DU/2016/405/text.pdf\" target=\"_blank\" rel=\"noopener\">Стандарты экзамена B2, Dz.U. 2016 poz. 405</a>: раздел F, fleksja",
+            "Тексты B2 из czytania реальных аркушей: выписывать причастия"
+          ],
+          "check": "в czytaniu аркуша B2 понятны все причастия, в своём тексте 3 правильные страдательные конструкции.",
+          "now": "не начато.",
+          "status": "todo",
+          "when": "мар",
+          "requires": [
+            "P3"
+          ]
+        },
+        {
+          "id": "P5",
+          "title": "Деепричастия, словообразование, пробный B2",
+          "learn": [
+            {
+              "label": "Деепричастия",
+              "text": "pisząc, słuchając; узнавать zjadłszy, wysłuchawszy"
+            },
+            {
+              "label": "Синонимия конструкций",
+              "text": "z powodu / na skutek / wskutek, w razie / w przypadku"
+            },
+            {
+              "label": "Словообразование",
+              "text": "pisanie, lekarz, pływalnia, miesięczny"
+            },
+            {
+              "label": "Pisanie",
+              "text": "podanie и charakterystyka"
+            },
+            {
+              "label": "Mówienie",
+              "text": "пересказ книги или фильма"
+            }
+          ],
+          "sources": [
+            "<a href=\"https://api.sejm.gov.pl/eli/acts/DU/2016/405/text.pdf\" target=\"_blank\" rel=\"noopener\">Стандарты экзамена B2, Dz.U. 2016 poz. 405</a>",
+            "<a href=\"https://certyfikatpolski.pl/o-egzaminie/testy-egzaminacyjne-z-poprzednich-lat/\" target=\"_blank\" rel=\"noopener\">Аркуши B2 прошлых лет</a>"
+          ],
+          "check": "пробный экзамен 04.04, все модули ≥50%. Ниже → в июне B1. Регистрация ~12.04.",
+          "now": "не начато.",
+          "status": "todo",
+          "when": "апр",
+          "requires": [
+            "P4"
+          ]
+        },
+        {
+          "id": "P6",
+          "title": "Аркуши и экзамен",
+          "learn": [
+            {
+              "label": "Аркуши",
+              "text": "реальный B2 каждые выходные, целиком, по таймеру"
+            },
+            {
+              "label": "Ошибки",
+              "text": "только темы, на которых теряются баллы"
+            },
+            {
+              "label": "Mówienie",
+              "text": "2 записи в неделю и живой собеседник"
+            },
+            {
+              "label": "Объём",
+              "text": "pisanie ≈300 слов за 90 минут"
+            }
+          ],
+          "sources": [
+            "<a href=\"https://certyfikatpolski.pl/o-egzaminie/testy-egzaminacyjne-z-poprzednich-lat/\" target=\"_blank\" rel=\"noopener\">Аркуши B2 прошлых лет</a>"
+          ],
+          "check": "экзамен 12–13.06, ≥60% в каждом модуле и в устной части.",
+          "now": "7 аркушей B2 скачаны, расписаны по датам.",
+          "status": "todo",
+          "when": "май–июнь",
+          "requires": [
+            "P5"
+          ]
+        }
+      ]
     }
   ],
   "months": [
@@ -664,7 +881,7 @@ window.ROADMAP = {
     }
   ],
   "background": [
-    "🇵🇱 B2 июнь 2027 (замеры 28.02, 04.04) → C1",
+    "🇵🇱 после B2: деловой польский → C1",
     "🇬🇧 Речь под давлением: live-кейсы на английском",
     "Живые разговоры: 1 в месяц с января"
   ]
